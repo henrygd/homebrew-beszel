@@ -5,98 +5,53 @@
 class BeszelAgent < Formula
   desc "Agent for Beszel, a lightweight server monitoring platform."
   homepage "https://beszel.dev"
-  version "0.21.1"
+  version "0.21.2"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/henrygd/beszel/releases/download/v0.21.1/beszel-agent_darwin_amd64.tar.gz"
-      sha256 "21f4a03fd90ae46869cfcbb69e21e8312f0f05deff49669d4602a3dee4866981"
+      url "https://github.com/henrygd/beszel/releases/download/v0.21.2/beszel-agent_darwin_amd64.tar.gz"
+      sha256 "1cb1233e9a69d543fa139615c01d96a596875bbc9194e2c70722d4d163bb45ad"
 
       define_method(:install) do
         bin.install "beszel-agent"
-        (bin/"beszel-agent-launcher").write <<~EOS
-          #!/bin/bash
-          set -a
-          if [ -f "$HOME/.config/beszel/beszel-agent.env" ]; then
-            source "$HOME/.config/beszel/beszel-agent.env"
-          fi
-          set +a
-          exec #{bin}/beszel-agent "$@"
-        EOS
-        (bin/"beszel-agent-launcher").chmod 0755
+        bin.install "beszel-agent-launcher.sh" => "beszel-agent-launcher"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/henrygd/beszel/releases/download/v0.21.1/beszel-agent_darwin_arm64.tar.gz"
-      sha256 "9246065f680cdb0af2885b7bf5876dc45b754019f2c90eb28550cf45db978eb8"
+      url "https://github.com/henrygd/beszel/releases/download/v0.21.2/beszel-agent_darwin_arm64.tar.gz"
+      sha256 "34de4108db8e9d9f30094d4c887e8b46d33444709abff09bd2c7d83bc17ff385"
 
       define_method(:install) do
         bin.install "beszel-agent"
-        (bin/"beszel-agent-launcher").write <<~EOS
-          #!/bin/bash
-          set -a
-          if [ -f "$HOME/.config/beszel/beszel-agent.env" ]; then
-            source "$HOME/.config/beszel/beszel-agent.env"
-          fi
-          set +a
-          exec #{bin}/beszel-agent "$@"
-        EOS
-        (bin/"beszel-agent-launcher").chmod 0755
+        bin.install "beszel-agent-launcher.sh" => "beszel-agent-launcher"
       end
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/henrygd/beszel/releases/download/v0.21.1/beszel-agent_linux_amd64.tar.gz"
-      sha256 "3b6ee592632ec03b9a43312e99a40203a7b3d83fe40dd0c25acda1eb915ea7c0"
+      url "https://github.com/henrygd/beszel/releases/download/v0.21.2/beszel-agent_linux_amd64.tar.gz"
+      sha256 "0359a4c3b9d800ba865b2be4081c7f0df8ba29a8c5c0ac76e72f490f28496909"
       define_method(:install) do
         bin.install "beszel-agent"
-        (bin/"beszel-agent-launcher").write <<~EOS
-          #!/bin/bash
-          set -a
-          if [ -f "$HOME/.config/beszel/beszel-agent.env" ]; then
-            source "$HOME/.config/beszel/beszel-agent.env"
-          fi
-          set +a
-          exec #{bin}/beszel-agent "$@"
-        EOS
-        (bin/"beszel-agent-launcher").chmod 0755
+        bin.install "beszel-agent-launcher.sh" => "beszel-agent-launcher"
       end
     end
     if Hardware::CPU.arm? && !Hardware::CPU.is_64_bit?
-      url "https://github.com/henrygd/beszel/releases/download/v0.21.1/beszel-agent_linux_arm.tar.gz"
-      sha256 "3f917bb1bc1f3713f9478e7f054996d75ee0f414c39dfadb5ff9b2c4a06147bc"
+      url "https://github.com/henrygd/beszel/releases/download/v0.21.2/beszel-agent_linux_arm.tar.gz"
+      sha256 "57075d4ae419a50d5d378a23dbc40fef12cf9dedaa4fd2f3fce23620d6ca0a3f"
       define_method(:install) do
         bin.install "beszel-agent"
-        (bin/"beszel-agent-launcher").write <<~EOS
-          #!/bin/bash
-          set -a
-          if [ -f "$HOME/.config/beszel/beszel-agent.env" ]; then
-            source "$HOME/.config/beszel/beszel-agent.env"
-          fi
-          set +a
-          exec #{bin}/beszel-agent "$@"
-        EOS
-        (bin/"beszel-agent-launcher").chmod 0755
+        bin.install "beszel-agent-launcher.sh" => "beszel-agent-launcher"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/henrygd/beszel/releases/download/v0.21.1/beszel-agent_linux_arm64.tar.gz"
-      sha256 "a6ea544976b9a74398ac88d5da5bb96813d9a2e353a37bbfdb6a903fa8ba1838"
+      url "https://github.com/henrygd/beszel/releases/download/v0.21.2/beszel-agent_linux_arm64.tar.gz"
+      sha256 "4f5dcea27c3f9e2ba30218e7d7039f4df548ded1c470df9eefe00975722aad13"
       define_method(:install) do
         bin.install "beszel-agent"
-        (bin/"beszel-agent-launcher").write <<~EOS
-          #!/bin/bash
-          set -a
-          if [ -f "$HOME/.config/beszel/beszel-agent.env" ]; then
-            source "$HOME/.config/beszel/beszel-agent.env"
-          fi
-          set +a
-          exec #{bin}/beszel-agent "$@"
-        EOS
-        (bin/"beszel-agent-launcher").chmod 0755
+        bin.install "beszel-agent-launcher.sh" => "beszel-agent-launcher"
       end
     end
   end
