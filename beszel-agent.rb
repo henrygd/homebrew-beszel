@@ -5,13 +5,13 @@
 class BeszelAgent < Formula
   desc "Agent for Beszel, a lightweight server monitoring platform."
   homepage "https://beszel.dev"
-  version "0.21.2"
+  version "0.22.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/henrygd/beszel/releases/download/v0.21.2/beszel-agent_darwin_amd64.tar.gz"
-      sha256 "1cb1233e9a69d543fa139615c01d96a596875bbc9194e2c70722d4d163bb45ad"
+      url "https://github.com/henrygd/beszel/releases/download/v0.22.0/beszel-agent_darwin_amd64.tar.gz"
+      sha256 "0980c93b6b58efd3a145b6001f5cc435cc323affd1830b99215395a8208d41e1"
 
       define_method(:install) do
         bin.install "beszel-agent"
@@ -19,8 +19,8 @@ class BeszelAgent < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/henrygd/beszel/releases/download/v0.21.2/beszel-agent_darwin_arm64.tar.gz"
-      sha256 "34de4108db8e9d9f30094d4c887e8b46d33444709abff09bd2c7d83bc17ff385"
+      url "https://github.com/henrygd/beszel/releases/download/v0.22.0/beszel-agent_darwin_arm64.tar.gz"
+      sha256 "18f3b8bbcd99dadcff2f984d3d26c29bbdbaf7d95d1098eeeb40c352f4876572"
 
       define_method(:install) do
         bin.install "beszel-agent"
@@ -31,29 +31,44 @@ class BeszelAgent < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/henrygd/beszel/releases/download/v0.21.2/beszel-agent_linux_amd64.tar.gz"
-      sha256 "0359a4c3b9d800ba865b2be4081c7f0df8ba29a8c5c0ac76e72f490f28496909"
+      url "https://github.com/henrygd/beszel/releases/download/v0.22.0/beszel-agent_linux_amd64.tar.gz"
+      sha256 "f3dcf7d7abd8ac7cdca1d6025ec00209e3b8768f87182803c216834e78e4f0b4"
       define_method(:install) do
         bin.install "beszel-agent"
         bin.install "beszel-agent-launcher.sh" => "beszel-agent-launcher"
       end
     end
     if Hardware::CPU.arm? && !Hardware::CPU.is_64_bit?
-      url "https://github.com/henrygd/beszel/releases/download/v0.21.2/beszel-agent_linux_arm.tar.gz"
-      sha256 "57075d4ae419a50d5d378a23dbc40fef12cf9dedaa4fd2f3fce23620d6ca0a3f"
+      url "https://github.com/henrygd/beszel/releases/download/v0.22.0/beszel-agent_linux_arm.tar.gz"
+      sha256 "84a093daf971aef0e67447bb0833b32a05d0caf44c9e3207942df4dd2e84c2f8"
       define_method(:install) do
         bin.install "beszel-agent"
         bin.install "beszel-agent-launcher.sh" => "beszel-agent-launcher"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/henrygd/beszel/releases/download/v0.21.2/beszel-agent_linux_arm64.tar.gz"
-      sha256 "4f5dcea27c3f9e2ba30218e7d7039f4df548ded1c470df9eefe00975722aad13"
+      url "https://github.com/henrygd/beszel/releases/download/v0.22.0/beszel-agent_linux_arm64.tar.gz"
+      sha256 "1b2a51bd255c8fc24bcecec6d6ca0895831a6255cb26cfb98f0d38d941a317cf"
       define_method(:install) do
         bin.install "beszel-agent"
         bin.install "beszel-agent-launcher.sh" => "beszel-agent-launcher"
       end
     end
+  end
+
+  def caveats
+    <<~'EOS'
+      The henrygd/beszel tap is deprecated. beszel-agent is now in homebrew-core.
+
+      Because homebrew-core takes priority, `brew services start/restart beszel-agent`
+      may load the homebrew-core service, which does not read
+      ~/.config/beszel/beszel-agent.env, and the agent will fail to start.
+
+      To migrate to homebrew-core and keep your configuration, run:
+        curl -sL https://get.beszel.dev/brew -o /tmp/install-agent.sh && chmod +x /tmp/install-agent.sh && /tmp/install-agent.sh
+
+      Details: https://beszel.dev/guide/agent-installation
+    EOS
   end
 
   service do
